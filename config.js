@@ -8,7 +8,7 @@ window.REGALO = {
    * Ojo: base64 no es cifrado, solo evita que se lean a simple vista.
    * Los 4 últimos caracteres NO se escriben aquí ni en ningún otro archivo.
    */
-  codigo: "QUJDREVGR0hKS0xN",
+  codigo: "QzBKS04wUkw4NUo2",
 
   /*
    * PREGUNTAS POR CATEGORÍAS. Cada categoría es un mundo de 4 preguntas.
