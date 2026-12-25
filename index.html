@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- La página no puede conectarse con ningún servidor externo. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#23234a">
+  <title>El regalo de Mark</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23e4572e' d='M0 2h8v6H0z'/%3E%3Cpath fill='%23ffc93c' d='M3 0h2v8H3zM0 4h8v1H0z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="start">
+  <div id="scene" aria-hidden="true"></div>
+
+  <div class="app">
+    <header id="top" hidden>
+      <div class="topline">
+        <span class="brand">El regalo de Mark</span>
+        <button type="button" id="reset" class="small">Reiniciar</button>
+      </div>
+      <div id="strip"></div>
+    </header>
+
+    <main id="screen"></main>
+    <noscript><p class="panel">Este juego necesita JavaScript para funcionar.</p></noscript>
+  </div>
+
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">¿Empezar de cero?</h2>
+    <p>Se taparán todas las casillas y volverás al principio. Lo que ya has apuntado en tu carta sigue valiendo.</p>
+    <div class="row">
+      <button type="button" id="confirm-no">Seguir jugando</button>
+      <button type="button" id="confirm-yes" class="danger">Reiniciar</button>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
