@@ -484,14 +484,15 @@
           type: "text", id: "answer", "aria-labelledby": "q", placeholder: "Escribe aquí", maxlength: "60",
           autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", enterkeyhint: "send"
         });
-        answers = h("form", {
-          class: "write",
-          onsubmit(e) {
-            e.preventDefault();
-            if (normalize(input.value)) submit(input.value);
-            else { say("Escribe una respuesta primero."); input.focus(); }
-          }
-        }, input, h("button", { class: "main" }, "Responder"));
+        // Sin <form>: algunos visores bloquean el envío de formularios.
+        const send = () => {
+          if (normalize(input.value)) submit(input.value);
+          else { say("Escribe una respuesta primero."); input.focus(); }
+        };
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); send(); }
+        });
+        answers = h("div", { class: "write" }, input, button("Responder", send));
       }
 
       return h("section", { class: "panel stack" },
@@ -617,7 +618,7 @@
         h("div", { class: "boss" }, codeBoxes(12, { big: true, tail: inputs })),
         h("section", { class: "panel stack" },
           h("p", { class: "question" }, "Los 4 últimos caracteres los tiene el jefe final: Aaron"),
-          h("p", {}, "Cuando te los dé, apúntalos en tu carta y escríbelos en las casillas blancas."),
+          h("p", {}, "Te los ha dejado escritos en tu carta. Cópialos en las casillas blancas."),
           copy, status),
         confetti());
     }
