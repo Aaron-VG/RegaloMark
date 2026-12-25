@@ -49,6 +49,6 @@ La página no guarda, envía ni valida esos 4 caracteres. En `localStorage` solo
 
 ## Publicar en GitHub Pages
 
-En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**, elige la rama `main` y la carpeta `/ (root)`, y guarda. En un par de minutos estará en `https://TU-USUARIO.github.io/regalo-mark/`.
+En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**, elige la rama `main` y la carpeta `/ (root)`, y guarda. En un par de minutos estará en `https://aaron-vg.github.io/RegaloMark/`.
 
 La etiqueta `noindex` pide a los buscadores que no muestren la página, pero cualquiera con el enlace puede abrirla.
