@@ -25,26 +25,26 @@ window.REGALO = {
       entrada: "Cuatro preguntas para un gamer de verdad.",
       preguntas: [
         {
-          texto: "¿Cuántos jugadores caben como máximo en una partida normal de Battle Royale de Fortnite?",
-          opciones: ["10", "50", "100", "1000"],
-          correcta: "100",
-          pista: "Es un número de tres cifras."
+          texto: "En Fortnite, ¿cuál es el orden de las armas, de peor a mejor?",
+          opciones: ["Gris, azul, verde, morado, dorado", "Gris, verde, morado, azul, dorado", "Gris, verde, azul, morado, dorado", "Verde, gris, morado, azul, dorado"],
+          correcta: "Gris, verde, azul, morado, dorado",
+          pista: "El azul va justo en medio."
         },
         {
-          texto: "¿Desde qué vehículo colgado de un globo saltas al empezar una partida de Fortnite?",
-          respuestas: ["Autobús", "autobús de batalla", "autobús volador", "autobús de la batalla", "bus", "bus de batalla", "bus volador", "battle bus"],
-          pista: "Algunos niños van en uno al cole."
+          texto: "En Fortnite se construye con tres materiales. ¿Cuál aguanta más daño cuando está terminado?",
+          respuestas: ["Metal", "el de metal", "acero", "hierro"],
+          pista: "También es el que más tarda en construirse."
         },
         {
-          texto: "En Minecraft, ¿qué bicho verde se acerca en silencio y explota?",
-          respuestas: ["Creeper", "creepers", "creper", "cripper", "criper", "kreeper", "kriper", "kripper"],
-          pista: "Empieza por C y hace «sssss…»"
+          texto: "En Minecraft, ¿de qué tiene que ser tu pico, como mínimo, para conseguir obsidiana?",
+          respuestas: ["Diamante", "diamantes", "de diamante", "pico de diamante"],
+          pista: "Es azul clarito y está muy, muy abajo."
         },
         {
-          texto: "En Fortnite, ¿qué te obliga a ir hacia la zona segura?",
-          opciones: ["La marea", "La tormenta", "Un volcán", "La hora de cenar"],
-          correcta: "La tormenta",
-          pista: "Suele traer rayos y truenos."
+          texto: "En Minecraft, ¿cuál es el mínimo de bloques de obsidiana para hacer un portal al Nether?",
+          opciones: ["8", "10", "12", "14"],
+          correcta: "10",
+          pista: "Las esquinas no hacen falta."
         }
       ]
     },
@@ -54,20 +54,20 @@ window.REGALO = {
       entrada: "Aquí no gana el más rápido. Gana el que piensa.",
       preguntas: [
         {
-          texto: "Tengo agujas, pero no sé coser. ¿Qué soy?",
-          respuestas: ["Reloj", "reloj de agujas", "reloj de pared", "reloj de pulsera"],
-          pista: "Me miras para no llegar tarde."
+          texto: "Tengo ciudades sin casas, ríos sin agua y bosques sin árboles. ¿Qué soy?",
+          respuestas: ["Mapa", "mapas", "mapamundi", "mapa del mundo", "plano"],
+          pista: "Los piratas marcan una X en mí."
         },
         {
           texto: "Cuanto más le quitas, más grande se hace. ¿Qué es?",
           respuestas: ["Agujero", "hoyo", "hueco"],
-          pista: "Se hace con una pala."
+          pista: "Un topo hace muchos."
         },
         {
-          texto: "¿Qué pesa más?",
-          opciones: ["Un kilo de hierro", "Un kilo de plumas", "Pesan lo mismo", "Depende del pájaro"],
-          correcta: "Pesan lo mismo",
-          pista: "Fíjate bien en la palabra «kilo»."
+          texto: "Un caracol sube por un pozo de 5 metros. De día sube 3 y de noche resbala 2. ¿Qué día llega arriba?",
+          opciones: ["El día 2", "El día 3", "El día 4", "El día 5"],
+          correcta: "El día 3",
+          pista: "El día que llega arriba ya no resbala."
         },
         {
           texto: "En una carrera adelantas al que va segundo. ¿En qué puesto te pones?",
@@ -85,24 +85,23 @@ window.REGALO = {
         {
           texto: "¿Qué fenómeno de la naturaleza eres cuando entras en una habitación?",
           respuestas: ["Terremoto", "terremotos", "seísmo", "sismo"],
-          pista: "Hace temblar el suelo y empieza por T."
+          pista: "Hace temblar el suelo."
         },
         {
-          texto: "¿Cómo de fuerte es Mark?",
-          opciones: ["Flojillo", "Normalito", "Fuertecillo", "Fuertísimo"],
-          correcta: "Fuertísimo",
-          pista: "Piensa a lo grande."
+          texto: "Ordena estas letras y descubre cómo es Mark: S O M I T R E F I U",
+          respuestas: ["Fuertísimo"],
+          pista: "Es una sola palabra y empieza por FUER…"
         },
         {
-          texto: "¿En qué deporte ya casi le ganas a Aaron?",
-          respuestas: ["BJJ", "jiu-jitsu", "jiu-jitsu brasileño", "brazilian jiu-jitsu", "jujitsu", "ju-jitsu", "jiu-jitzu", "yiu-yitsu"],
-          pista: "Se lucha en un tatami. Son tres letras: B _ J."
+          texto: "Ya casi le ganas a Aaron en BJJ. ¿Qué país se esconde en la B?",
+          opciones: ["Bélgica", "Bolivia", "Brasil", "Bulgaria"],
+          correcta: "Brasil",
+          pista: "Su bandera es verde y amarilla."
         },
         {
-          texto: "Última pregunta: ¿qué tienes que hacer un poquito más para subir de nivel?",
-          opciones: ["Dormir 23 horas", "Comer chuches", "Estudiar", "Discutir con el despertador"],
-          correcta: "Estudiar",
-          pista: "Se hace con libros… ¡y tú puedes!"
+          texto: "Última pregunta. Descifra qué tienes que hacer un poquito más para subir de nivel: R A I D U T S E",
+          respuestas: ["Estudiar", "estudiar más", "estudiar un poquito más", "estudiar un poco más"],
+          pista: "Léelo de derecha a izquierda."
         }
       ]
     }

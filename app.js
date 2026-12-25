@@ -7,7 +7,7 @@
   const MAX_FAILS = 6;      // partes del ahorcado
   const HINT_AT = 2;        // fallos en una pregunta para ver la pista
   const RESCUE_AT = 3;      // fallos en una pregunta para ir al minijuego
-  const KEY = "regalo-mark:v1";
+  const KEY = "regalo-mark:v2";
   const GAMES = ["runner", "memory", "stars"];
 
   const $ = (id) => document.getElementById(id);
@@ -330,7 +330,7 @@
       "kkkkkkkkkk"
     ]
   };
-  const SYMBOLS = { star: "estrella", heart: "corazón", key: "llave", bolt: "rayo" };
+  const SYMBOLS = { star: "estrella", heart: "corazón", key: "llave", bolt: "rayo", gift: "regalo", crate: "caja" };
 
   function sprite(name, cls) {
     const rows = SPRITES[name];
@@ -662,8 +662,11 @@
       how: "Toca el dibujo (o pulsa espacio) para saltar las cajas.",
       play(area, status, win, lose) {
         const W = 250, H = 150, FLOOR = 122, PX = 30, S = 2.6;
-        const goal = Math.max(3, 6 - losses);
-        const speed = Math.max(85, 135 - losses * 15);
+        // Empieza rápido y acelera en cada caja; cada derrota lo suaviza.
+        const goal = Math.max(4, 10 - losses * 2);
+        const base = Math.max(90, 155 - losses * 18);
+        const boost = Math.max(0, 4 - losses);
+        let speed = base;
         const canvas = h("canvas", { width: W * 2, height: H * 2, tabindex: "0", role: "img", "aria-label": "Juego de saltar cajas. Pulsa espacio para saltar." });
         const ctx = canvas.getContext("2d");
         ctx.scale(2, 2);
@@ -674,7 +677,7 @@
         let nextX = W + 60;
         for (let i = 0; i < goal; i++) {
           crates.push({ x: nextX, done: false });
-          nextX += 165 + Math.random() * 80;
+          nextX += 170 + Math.random() * 90;
         }
         const jump = (e) => {
           if (e.type === "keydown" && ![" ", "ArrowUp", "Enter"].includes(e.key)) return;
@@ -707,7 +710,7 @@
             c.x -= speed * dt;
             if (c.x < W && c.x > -30) paint("crate", c.x, FLOOR - 22, 2.2);
             if (c.x < PX + 20 && c.x + 22 > PX + 7 && y < 18) hit = true;
-            if (!c.done && c.x + 22 < PX) { c.done = true; passed++; }
+            if (!c.done && c.x + 22 < PX) { c.done = true; passed++; speed = base + passed * boost; }
           }
           paint("hero", PX, FLOOR - 14 * S - y + (y === 0 && Math.floor(dist / 12) % 2 ? 1 : 0), S);
           ctx.fillStyle = COLORS.p;
@@ -729,7 +732,7 @@
 
     memory: {
       name: "Parejas",
-      how: "Encuentra las 4 parejas. Sin prisa: aquí no se puede perder.",
+      how: "Encuentra las 6 parejas. Sin prisa: aquí no se puede perder.",
       auto: true,
       play(area, status, win) {
         const deck = Object.keys(SYMBOLS).concat(Object.keys(SYMBOLS));
@@ -764,8 +767,8 @@
                   open.forEach(paint);
                   open = [];
                   found++;
-                  status.textContent = `¡Pareja! Llevas ${found} de 4.`;
-                  if (found === 4) timer = setTimeout(win, 700);
+                  status.textContent = `¡Pareja! Llevas ${found} de ${deck.length / 2}.`;
+                  if (found === deck.length / 2) timer = setTimeout(win, 700);
                   return;
                 }
                 status.textContent = `${SYMBOLS[open[0].symbol]} y ${SYMBOLS[open[1].symbol]}: no son pareja.`;
@@ -784,10 +787,11 @@
 
     stars: {
       name: "Caza estrellas",
-      how: "Toca cada estrella antes de que se acabe el tiempo.",
+      how: "Toca las estrellas antes de que se escapen y de que se acabe el tiempo.",
       play(area, status, win, lose) {
-        const goal = 8;
-        let left = 15 + losses * 5, caught = 0, target = -1, last = Date.now();
+        const goal = Math.max(6, 12 - losses * 2);
+        const stay = 1.1 + losses * .3; // segundos que aguanta cada estrella
+        let left = 15 + losses * 4, shownFor = 0, caught = 0, target = -1, last = Date.now();
         const cells = Array.from({ length: 12 }, (_, i) => h("button", {
           type: "button",
           onclick() {
@@ -801,6 +805,7 @@
           let next;
           do { next = Math.floor(Math.random() * cells.length); } while (next === target);
           target = next;
+          shownFor = 0;
           cells.forEach((c, i) => {
             c.replaceChildren(...(i === target ? [sprite("star")] : []));
             c.setAttribute("aria-label", i === target ? "Estrella" : "Vacío");
@@ -813,10 +818,12 @@
         move();
         const timer = setInterval(() => {
           const now = Date.now();
-          left -= Math.min(.5, (now - last) / 1000);
+          const dt = Math.min(.5, (now - last) / 1000);
+          left -= dt;
+          shownFor += dt;
           last = now;
-          if (left <= 0) { stop(); lose("¡Se acabó el tiempo!"); } else label();
-        }, 200);
+          if (left <= 0) { stop(); lose("¡Se acabó el tiempo!"); } else if (shownFor >= stay) move(); else label();
+        }, 100);
         const stop = () => { clearInterval(timer); status.setAttribute("aria-live", "polite"); };
         return stop;
       }
